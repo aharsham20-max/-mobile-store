@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101828"><title>موبایل‌سنتر | فروشگاه موبایل</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f6f7fb;--ink:#182230;--muted:#667085;--brand:#5b5ce2;--line:#eaecf0;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn, sans-serif}a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:auto;padding:0 22px}
+header{background:#101828;color:#fff;padding:17px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:22px;font-weight:800}.logo span{color:#a5a6ff}.links{display:flex;gap:25px;color:#d0d5dd;font-size:14px}.cart{border:1px solid #475467;border-radius:12px;padding:9px 14px;font-size:13px}
+.hero{margin:28px auto;background:linear-gradient(120deg,#24265f,#5b5ce2 65%,#8586ff);border-radius:25px;color:#fff;padding:48px 6%;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;overflow:hidden;min-height:280px}.hero h1{font-size:clamp(27px,4vw,43px);line-height:1.5;margin:0 0 12px}.hero p{color:#e0e1ff;max-width:520px;line-height:2;margin:0 0 23px}.cta{display:inline-block;background:#fff;color:#3435a8;padding:12px 22px;border-radius:12px;font-weight:700}.hero-art{font-size:130px;text-align:center;filter:drop-shadow(0 20px 18px #17183c66)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:34px 0 18px}.section-head h2{margin:0;font-size:22px}.section-head small{color:var(--muted)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}.filter{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 17px;font:inherit;font-size:13px;cursor:pointer}.filter.active{background:#ededff;color:#4445c5;border-color:#c8c8ff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.product{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #10182812}.pic{height:160px;border-radius:13px;background:#f4f5fa;display:grid;place-items:center;font-size:75px;margin-bottom:14px}.tag{font-size:11px;color:#5556c9;background:#eeeeff;padding:5px 9px;border-radius:20px}.product h3{font-size:15px;margin:13px 0 6px}.desc{font-size:12px;color:var(--muted);min-height:22px}.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:17px;gap:8px}.price{font-weight:800;font-size:15px}.add{background:#eeeeff;color:#4546c6;border:0;border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:36px 0}.benefit{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;display:flex;gap:13px;align-items:center}.benefit b{display:block;font-size:14px}.benefit small{color:var(--muted)}
+footer{background:#101828;color:#d0d5dd;margin-top:45px;padding:28px 0;text-align:center;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-art{display:none}.links{gap:12px}}
+@media(max-width:520px){.wrap{padding:0 14px}.links a:nth-child(n+2){display:none}.hero{padding:30px 23px;min-height:0}.grid{gap:10px}.product{padding:10px}.pic{height:125px;font-size:60px}.product h3{font-size:13px}.price{font-size:13px}.benefits{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">موبایل<span>‌سنتر</span></a><nav class="links"><a href="#home">خانه</a><a href="#products">محصولات</a><a href="#services">خدمات</a></nav><div class="cart">🛒 سبد خرید: <b id="count">۰</b></div></div></header>
+<main class="wrap" id="home">
+<section class="hero"><div><h1>تکنولوژی روز،<br>همین‌جا در دسترس شما</h1><p>گوشی‌های هوشمند و لوازم جانبی باکیفیت را با خیال راحت انتخاب کنید. تجربه‌ای ساده برای خریدی بهتر.</p><a class="cta" href="#products">مشاهده محصولات ←</a></div><div class="hero-art">📱</div></section>
+<div class="section-head" id="products"><h2>محصولات منتخب</h2><small>انتخاب‌های محبوب این هفته</small></div>
+<div class="filters"><button class="filter active" data-cat="all">همه محصولات</button><button class="filter" data-cat="phone">گوشی موبایل</button><button class="filter" data-cat="accessory">لوازم جانبی</button></div>
+<section class="grid" id="grid">
+<article class="product" data-cat="phone"><div class="pic">📱</div><span class="tag">پرفروش</span><h3>آیفون ۱۵ پرو</h3><div class="desc">۲۵۶ گیگابایت · تیتانیومی</div><div class="price-row"><span class="price">۷۸٬۵۰۰ افغانی</span><button class="add">افزودن</button></div></article>
+<article class="product" data-cat="phone"><div class="pic">📱</div><span class="tag">جدید</span><h3>سامسونگ Galaxy S24</h3><div class="desc">۲۵۶ گیگابایت · مشکی</div><div class="price-row"><span class="price">۵۹٬۹۰۰ افغانی</span><button class="add">افزودن</button></div></article>
+<article class="product" data-cat="phone"><div class="pic">📱</div><span class="tag">پیشنهاد ویژه</span><h3>شیائومی Redmi Note 13</h3><div class="desc">۲۵۶ گیگابایت · آبی</div><div class="price-row"><span class="price">۱۸٬۷۰۰ افغانی</span><button class="add">افزودن</button></div></article>
+<article class="product" data-cat="accessory"><div class="pic">🎧</div><span class="tag">محبوب</span><h3>هدفون بی‌سیم</h3><div class="desc">صدای شفاف · باتری قوی</div><div class="price-row"><span class="price">۲٬۴۰۰ افغانی</span><button class="add">افزودن</button></div></article>
+<article class="product" data-cat="accessory"><div class="pic">⌚</div><span class="tag">پیشنهادی</span><h3>ساعت هوشمند</h3><div class="desc">نمایشگر رنگی · بند سیلیکونی</div><div class="price-row"><span class="price">۳٬۸۰۰ افغانی</span><button class="add">افزودن</button></div></article>
+<article class="product" data-cat="accessory"><div class="pic">🔋</div><span class="tag">کاربردی</span><h3>پاوربانک ۲۰۰۰۰</h3><div class="desc">شارژ سریع · دو خروجی</div><div class="price-row"><span class="price">۲٬۱۰۰ افغانی</span><button class="add">افزودن</button></div></article>
+<article class="product" data-cat="accessory"><div class="pic">🔌</div><span class="tag">کیفیت عالی</span><h3>شارژر سریع USB-C</h3><div class="desc">توان ۳۳ وات</div><div class="price-row"><span class="price">۹۵۰ افغانی</span><button class="add">افزودن</button></div></article>
+<article class="product" data-cat="accessory"><div class="pic">🛡️</div><span class="tag">محافظت</span><h3>قاب و گلس محافظ</h3><div class="desc">مناسب مدل‌های مختلف</div><div class="price-row"><span class="price">۴۵۰ افغانی</span><button class="add">افزودن</button></div></article>
+</section>
+<section class="benefits" id="services"><div class="benefit"><span>🚚</span><div><b>ارسال سریع</b><small>تحویل سفارش در کوتاه‌ترین زمان</small></div></div><div class="benefit"><span>✅</span><div><b>ضمانت کیفیت</b><small>خرید مطمئن با خیال آسوده</small></div></div><div class="benefit"><span>💬</span><div><b>پشتیبانی مشتریان</b><small>همراه شما در تمام مراحل خرید</small></div></div></section>
+</main>
+<footer><div class="wrap">© ۲۰۲۶ موبایل‌سنتر — نمونه نمایشی فروشگاه موبایل</div></footer>
+<script>
+let count=0;document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{count++;document.getElementById('count').textContent=new Intl.NumberFormat('fa-AF').format(count);b.textContent='اضافه شد ✓';setTimeout(()=>b.textContent='افزودن',900)}));
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.product').forEach(p=>p.hidden=b.dataset.cat!=='all'&&p.dataset.cat!==b.dataset.cat)}));
+</script>
+</body></html>
