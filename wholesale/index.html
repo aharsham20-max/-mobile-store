@@ -1,65 +1,116 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173f34"><title>مدیریت عمده‌فروشی پارچه</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#183c32">
+<title>مدیریت عمده‌فروشی پارچه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6f4;--paper:#fff;--ink:#1c2b23;--muted:#748078;--line:#e3e9e4;--green:#176b52;--pale:#eaf3ee;--shadow:0 5px 20px #183e2b0b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Arial,sans-serif;font-size:14px}button,input,select{font:inherit}.wrap{max-width:1100px;margin:auto;padding:26px 24px 60px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-size:22px;font-weight:800;color:#173f34}.sub{font-size:12px;color:var(--muted);margin-top:3px}
-nav{display:flex;gap:8px;overflow:auto;padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:20px}nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#4c5c52;border-radius:11px;padding:11px 19px;font-weight:700}nav button.active{background:var(--green);color:white;border-color:var(--green)}
-.view{display:none}.view.active{display:block}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:17px}.stat label{display:block;color:var(--muted);font-weight:650;font-size:12px}.stat strong{display:block;font-size:25px;font-weight:800;margin-top:7px;color:#173f34}.panel{padding:20px;margin-bottom:14px}.panel h2{font-size:16px;margin:0 0 16px;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#4b5a50}.field input,.field select{width:100%;height:44px;border:1px solid #dce5de;border-radius:10px;padding:0 11px;background:white;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#6e9e85}.actions{margin-top:16px}.btn{border:0;background:var(--green);color:white;border-radius:10px;padding:11px 20px;font-weight:750}.btn.light{background:var(--pale);color:var(--green)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:right;padding:12px;border-bottom:1px solid #edf1ed;font-size:12px}th{background:#f0f5f1;color:#58685e;font-weight:750}td strong{font-weight:800}tr:last-child td{border-bottom:0}.empty{text-align:center;color:#89938c;padding:22px}.result{background:var(--pale);border-radius:12px;padding:15px;margin-top:14px;color:#335744;line-height:1.9}.result strong{font-size:23px;color:#176b52}.note{font-size:11px;color:var(--muted);margin-top:10px}.del{border:0;background:none;color:#b04e49;font-weight:700;cursor:pointer}.foot{text-align:center;color:#89938c;font-size:11px;padding:14px}
-@media(max-width:700px){.wrap{padding:17px 12px 35px}.brand{font-size:18px}.cards{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.panel{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}nav button{padding:10px 14px;font-size:12px}th,td{padding:10px;font-size:11px}}
+:root{--bg:#f5f6f4;--card:#fff;--ink:#202923;--muted:#7a837d;--line:#e7eae6;--green:#214d3e;--green2:#eaf1ec;--gold:#a77a36;--red:#a94d45;--shadow:0 7px 24px rgba(25,48,35,.045)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Vazirmatn,Arial,sans-serif}button,input,select{font:inherit}.wrap{max-width:1160px;margin:auto;padding:26px 25px 55px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}.brand{font-size:21px;font-weight:800;letter-spacing:-.5px}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:7px;overflow:auto;padding-bottom:14px;margin-bottom:21px;border-bottom:1px solid var(--line)}nav button{white-space:nowrap;border:1px solid transparent;background:transparent;color:#667169;padding:10px 17px;border-radius:10px;font-weight:700;cursor:pointer}nav button.active{background:var(--green);color:white}
+.view{display:none}.view.active{display:block}.pagehead{display:flex;align-items:end;justify-content:space-between;margin:0 0 17px}.pagehead h1{font-size:19px;margin:0;font-weight:800}.pagehead p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}.stat,.panel,.capacity{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:17px 18px;min-height:105px}.stat label{font-size:12px;color:var(--muted);font-weight:600}.stat strong{display:block;font-size:25px;line-height:1.5;margin-top:6px;font-weight:800;letter-spacing:-.4px}.stat small{font-size:11px;color:var(--muted)}
+.panel{padding:19px;margin-bottom:14px}.panel h2{font-size:15px;margin:0 0 15px;font-weight:800}.capacity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.capacity{padding:15px;box-shadow:none}.capacity .name{font-weight:750;font-size:13px}.capacity .usage{color:var(--muted);font-size:11px;margin-top:3px}.capacity strong{display:block;font-size:24px;margin-top:12px;line-height:1.4}.capacity small{color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 6px;color:#566158}.field input,.field select{width:100%;height:43px;border:1px solid #dfe5df;border-radius:9px;background:#fff;padding:0 11px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#739581}.actions{margin-top:16px;display:flex;gap:8px}.btn{border:0;border-radius:9px;background:var(--green);color:white;padding:11px 20px;font-weight:750;cursor:pointer}.btn.soft{background:var(--green2);color:var(--green)}.hint{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.8}.result{padding:12px 14px;border-radius:10px;background:#f1f4f0;margin-top:13px;font-size:12px;color:#536259;line-height:1.9}.result b{color:var(--ink);font-size:17px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;padding:12px 13px;border-bottom:1px solid #edf0ed;font-size:12px}th{background:#f7f8f6;color:#69736b;font-weight:700}td strong{font-weight:800}tr:last-child td{border-bottom:0}.empty{text-align:center;color:#929a93;padding:23px}.del{border:0;background:none;color:var(--red);font-size:11px;cursor:pointer}.positive{color:var(--green)}.negative{color:var(--red)}.hidden{display:none!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.foot{text-align:center;color:#929a93;font-size:11px;padding:18px 0}
+@media(max-width:760px){.wrap{padding:17px 12px 35px}.brand{font-size:17px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:13px;min-height:94px}.stat strong{font-size:21px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.panel{padding:14px}.capacity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pagehead h1{font-size:17px}.two{grid-template-columns:1fr}nav button{padding:9px 13px;font-size:12px}th,td{padding:10px;font-size:11px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.capacity-grid{grid-template-columns:1fr 1fr}}
 </style></head>
 <body><div class="wrap">
-<header><div><div class="brand">مدیریت عمده‌فروشی پارچه</div><div class="sub">خرید، انبار، تولید و فروش</div></div><div class="sub" id="today"></div></header>
-<nav><button class="active" data-page="home">صفحه اصلی</button><button data-page="buy">خرید پارچه</button><button data-page="stock">انبار</button><button data-page="production">تولید و سایزبندی</button><button data-page="sales">فروش</button></nav>
+<header><div><div class="brand">مدیریت عمده‌فروشی پارچه</div><div class="sub">خرید پارچه، موجودی، تولید و فروش</div></div><div class="sub" id="today"></div></header>
+<nav><button class="active" data-page="home">صفحه اصلی</button><button data-page="buy">خرید پارچه</button><button data-page="production">تولید لباس</button><button data-page="sales">فروش</button><button data-page="stats">آمار</button></nav>
 <section class="view active" id="home">
-<div class="cards"><div class="stat"><label>درآمد فروش</label><strong id="income">۰ ؋</strong></div><div class="stat"><label>تعداد وار موجود</label><strong id="bales">۰ وار</strong></div><div class="stat"><label>متراژ موجود</label><strong id="meters">۰ متر</strong></div></div>
-<div class="panel"><h2>تعداد لباس قابل تولید</h2><div class="grid"><div class="field"><label>سایز لباس</label><select id="homeSize"></select></div></div><div class="result" id="homeResult">برای محاسبه، سایز لباس و مقدار مصرف پارچه را در بخش تولید ثبت کن.</div></div>
+<div class="pagehead"><div><h1>خلاصه کسب‌وکار</h1><p>وضعیت خرید، فروش و پارچه‌های موجود</p></div></div>
+<div class="cards">
+<div class="stat"><label>مجموع خرید</label><strong id="homePurchase">۰ ؋</strong><small>ارزش خریدهای ثبت‌شده</small></div>
+<div class="stat"><label>مجموع فروش</label><strong id="homeSales">۰ ؋</strong><small>فروش‌های ثبت‌شده</small></div>
+<div class="stat"><label>سود فروش</label><strong class="positive" id="homeProfit">۰ ؋</strong><small>فروش منهای بهای پارچه مصرف‌شده</small></div>
+<div class="stat"><label>وار موجود</label><strong id="homeBales">۰</strong><small id="homeMeters">۰ متر موجود</small></div>
+</div>
+<div class="panel"><h2>با پارچه موجود چند لباس می‌توان ساخت؟</h2><div class="capacity-grid" id="homeCapacity"></div><div class="hint">ظرفیت هر سایز جداگانه محاسبه می‌شود؛ فرض بر این است که تمام پارچه موجود برای همان سایز مصرف شود.</div></div>
 </section>
 <section class="view" id="buy">
-<div class="panel"><h2>ثبت خرید پارچه</h2><form id="buyForm"><div class="grid">
-<div class="field"><label>نام پارچه / نام وار</label><input name="name" required placeholder="نام پارچه"></div>
-<div class="field"><label>تعداد وار</label><input name="count" type="number" min="1" required></div>
-<div class="field"><label>متر در هر وار</label><input name="per" type="number" min=".1" step=".1" required></div>
-<div class="field"><label>قیمت خرید هر وار (؋)</label><input name="buy" type="number" min="0" required></div>
-<div class="field"><label>قیمت فروش هر وار (؋)</label><input name="sell" type="number" min="0" required></div>
-</div><div class="result" id="buyTotal">مجموع خرید پس از وارد کردن تعداد و قیمت نمایش داده می‌شود.</div><div class="actions"><button class="btn">ثبت خرید</button></div></form></div>
-<div class="panel"><h2>خریدهای ثبت‌شده</h2><div class="table-wrap"><table><thead><tr><th>نام پارچه</th><th>تعداد وار</th><th>متر هر وار</th><th>مجموع متر</th><th>خرید هر وار</th><th>فروش هر وار</th><th>مجموع خرید</th><th></th></tr></thead><tbody id="buyRows"></tbody></table></div></div>
+<div class="pagehead"><div><h1>ثبت خرید پارچه</h1><p>اطلاعات خرید را وارد کن تا به موجودی اضافه شود.</p></div></div>
+<div class="panel"><form id="buyForm"><div class="grid">
+<div class="field"><label>نام پارچه</label><input name="name" required placeholder="مثلاً تترون"></div>
+<div class="field"><label>واحد خرید</label><select name="unit" id="buyUnit"><option value="war">وار</option><option value="meter">متر</option></select></div>
+<div class="field" id="buyCountWrap"><label>تعداد وار</label><input name="count" type="number" min="1" step="1" value="1"></div>
+<div class="field" id="buyLengthWrap"><label>متر در هر وار</label><input name="per" type="number" min=".01" step=".01" value="100"></div>
+<div class="field hidden" id="buyMetersWrap"><label>مقدار خرید (متر)</label><input name="meters" type="number" min=".01" step=".01"></div>
+<div class="field"><label>مجموع قیمت خرید (؋)</label><input name="cost" type="number" min="0" step=".01" required></div>
+<div class="field"><label>قیمت فروش عمده هر وار (؋)</label><input name="wholesale" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>قیمت فروش هر متر (؋)</label><input name="retail" type="number" min="0" step=".01" value="0"></div>
+</div><div class="result" id="buyPreview">مقدار پارچه و قیمت هر متر پس از ورود اطلاعات محاسبه می‌شود.</div><div class="actions"><button class="btn">ثبت خرید</button></div></form></div>
+<div class="panel"><h2>پارچه‌های خریداری‌شده و موجودی</h2><div class="table-wrap"><table><thead><tr><th>نام پارچه</th><th>مقدار اولیه</th><th>موجودی متر</th><th>قیمت خرید هر متر</th><th>فروش عمده هر وار</th><th>فروش هر متر</th><th></th></tr></thead><tbody id="buyRows"></tbody></table></div></div>
 </section>
-<section class="view" id="stock"><div class="cards"><div class="stat"><label>وار موجود</label><strong id="stockBales">۰</strong></div><div class="stat"><label>مجموع متراژ</label><strong id="stockMeters">۰ متر</strong></div><div class="stat"><label>ارزش خرید پارچه</label><strong id="stockValue">۰ ؋</strong></div></div><div class="panel"><h2>تمام پارچه‌های موجود در انبار</h2><div class="table-wrap"><table><thead><tr><th>نام پارچه</th><th>تعداد وار</th><th>متر هر وار</th><th>مجموع متر</th><th>قیمت خرید هر وار</th><th>قیمت فروش هر وار</th></tr></thead><tbody id="stockRows"></tbody></table></div></div></section>
 <section class="view" id="production">
-<div class="panel"><h2>ثبت سایز لباس و مقدار مصرف پارچه</h2><form id="sizeForm"><div class="grid"><div class="field"><label>نام لباس</label><input name="group" required placeholder="مثلاً پیراهن"></div><div class="field"><label>سایز</label><input name="size" required placeholder="مثلاً متوسط"></div><div class="field"><label>مصرف پارچه برای یک لباس (متر)</label><input name="usage" type="number" min=".01" step=".01" required placeholder="مقدار دقیق را وارد کن"></div></div><div class="actions"><button class="btn">ثبت سایز</button></div></form><div class="note">مقدار مصرف را خودت برای هر سایز تعیین می‌کنی؛ سیستم عددی را از پیش فرض نمی‌گیرد.</div></div>
-<div class="panel"><h2>سایزهای ثبت‌شده</h2><div class="table-wrap"><table><thead><tr><th>نام لباس</th><th>سایز</th><th>مصرف هر لباس</th><th>تعداد قابل تولید از انبار</th><th></th></tr></thead><tbody id="sizeRows"></tbody></table></div></div>
+<div class="pagehead"><div><h1>تعریف سایز و تولید لباس</h1><p>مصرف پارچه هر لباس را ثبت کن تا ظرفیت تولید محاسبه شود.</p></div></div>
+<div class="panel"><h2>ثبت نوع لباس و سایز</h2><form id="sizeForm"><div class="grid">
+<div class="field"><label>نام لباس</label><input name="group" required placeholder="مثلاً لباس طفلانه"></div>
+<div class="field"><label>سایز</label><input name="size" required placeholder="مثلاً کوچک"></div>
+<div class="field"><label>مصرف پارچه برای یک لباس (متر)</label><input name="usage" type="number" min=".01" step=".01" required placeholder="مثلاً ۲"></div>
+</div><div class="actions"><button class="btn">ثبت سایز</button></div></form></div>
+<div class="panel"><h2>ظرفیت تولید براساس موجودی فعلی</h2><div class="capacity-grid" id="productionCapacity"></div><div class="hint">این عدد ظرفیت نظری است و با فروش یا مصرف پارچه، خودکار کاهش می‌یابد.</div></div>
+<div class="panel"><h2>سایزهای ثبت‌شده</h2><div class="table-wrap"><table><thead><tr><th>نوع لباس</th><th>سایز</th><th>مصرف هر لباس</th><th>قابل تولید</th><th></th></tr></thead><tbody id="sizeRows"></tbody></table></div></div>
 </section>
 <section class="view" id="sales">
-<div class="panel"><h2>ثبت فروش لباس</h2><form id="saleForm"><div class="grid"><div class="field"><label>نام مشتری</label><input name="customer" required></div><div class="field"><label>نام لباس</label><input name="item" required></div><div class="field"><label>سایز</label><select name="size" id="saleSize"></select></div><div class="field"><label>تعداد فروخته‌شده</label><input name="qty" type="number" min="1" required></div><div class="field"><label>قیمت هر لباس (؋)</label><input name="price" type="number" min="0" required></div><div class="field"><label>مبلغ دریافت‌شده (؋)</label><input name="paid" type="number" min="0" value="0"></div></div><div class="actions"><button class="btn">ثبت فروش</button></div></form></div>
-<div class="panel"><h2>فهرست فروش‌ها</h2><div class="table-wrap"><table><thead><tr><th>مشتری</th><th>لباس</th><th>سایز</th><th>تعداد</th><th>مجموع فروش</th><th>دریافتی</th><th>باقی‌مانده</th></tr></thead><tbody id="saleRows"></tbody></table></div></div>
+<div class="pagehead"><div><h1>ثبت فروش پارچه</h1><p>فروش به شکل وار یا متری؛ در صورت نیاز سایز لباس مشتری را هم ثبت کن.</p></div></div>
+<div class="panel"><form id="saleForm"><div class="grid">
+<div class="field"><label>نام خریدار</label><input name="customer" required></div>
+<div class="field"><label>نام پارچه</label><select name="fabric" id="saleFabric" required></select></div>
+<div class="field"><label>نوع فروش</label><select name="unit" id="saleUnit"><option value="war">وار</option><option value="meter">متری</option></select></div>
+<div class="field" id="saleQtyWrap"><label>تعداد وار</label><input name="qty" type="number" min=".01" step=".01" value="1" required></div>
+<div class="field"><label>قیمت فروش (؋)</label><input name="price" type="number" min="0" step=".01" required></div>
+<div class="field"><label>نوع لباس / سایز درخواستی (اختیاری)</label><select name="size" id="saleSize"><option value="">بدون سفارش لباس</option></select></div>
+</div><div class="result" id="salePreview">موجودی و مبلغ فروش پس از انتخاب پارچه نمایش داده می‌شود.</div><div class="actions"><button class="btn">ثبت فروش</button></div></form></div>
+<div class="panel"><h2>فروش‌های ثبت‌شده</h2><div class="table-wrap"><table><thead><tr><th>خریدار</th><th>پارچه</th><th>نوع فروش</th><th>مقدار</th><th>سایز درخواستی</th><th>مبلغ فروش</th><th>سود</th><th></th></tr></thead><tbody id="saleRows"></tbody></table></div></div>
 </section>
-<div class="foot">نسخه نمایشی — اطلاعات در همین مرورگر ذخیره می‌شود.</div></div>
+<section class="view" id="stats">
+<div class="pagehead"><div><h1>آمار خرید و فروش</h1><p>خلاصه روشن عملکرد عمده‌فروشی</p></div></div>
+<div class="cards">
+<div class="stat"><label>مجموع خرید</label><strong id="statPurchase">۰ ؋</strong></div>
+<div class="stat"><label>مجموع فروش</label><strong id="statSales">۰ ؋</strong></div>
+<div class="stat"><label>سود فروش</label><strong class="positive" id="statProfit">۰ ؋</strong></div>
+<div class="stat"><label>ارزش موجودی باقی‌مانده</label><strong id="statStockValue">۰ ؋</strong></div>
+</div>
+<div class="two">
+<div class="panel"><h2>مقدار پارچه</h2><div class="result">مقدار خریداری‌شده<br><b id="statBoughtMeters">۰ متر</b></div><div class="result">مقدار فروخته‌شده<br><b id="statSoldMeters">۰ متر</b></div><div class="result">موجودی باقی‌مانده<br><b id="statRemainMeters">۰ متر</b></div></div>
+<div class="panel"><h2>تفکیک فروش</h2><div class="result">فروش به شکل وار<br><b id="statWarSales">۰ ؋</b></div><div class="result">فروش به شکل متری<br><b id="statMeterSales">۰ ؋</b></div><div class="result">تعداد معاملات فروش<br><b id="statSaleCount">۰</b></div></div>
+</div>
+</section>
+<div class="foot">نسخه نمایشی مدیریت عمده‌فروشی پارچه</div></div>
 <script>
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],n=x=>Number(x)||0,fmt=x=>new Intl.NumberFormat('fa-AF',{maximumFractionDigits:2}).format(n(x)),cash=x=>fmt(x)+' ؋';
-let data={buys:[],sizes:[],sales:[]};try{data=JSON.parse(localStorage.getItem('wholesale_simple_v1'))||data}catch(e){}
-function save(){localStorage.setItem('wholesale_simple_v1',JSON.stringify(data));render()}
-function show(id){all('.view').forEach(x=>x.classList.toggle('active',x.id===id));all('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
-all('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
-function empty(cols){return '<tr><td class="empty" colspan="'+cols+'">هنوز موردی ثبت نشده است.</td></tr>'}
-function totalMeters(x){return n(x.count)*n(x.per)}
-function qtyFor(m,z){return z&&n(z.usage)>0?Math.floor(n(m)/n(z.usage)):0}
-$('#buyForm').addEventListener('input',()=>{let f=new FormData($('#buyForm'));$('#buyTotal').innerHTML='مجموع خرید: <strong>'+cash(n(f.get('count'))*n(f.get('buy')) )+'</strong>'});
-$('#buyForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.buys.unshift({id:Date.now(),name:f.get('name').trim(),count:n(f.get('count')),per:n(f.get('per')),buy:n(f.get('buy')),sell:n(f.get('sell'))});e.target.reset();$('#buyTotal').textContent='مجموع خرید پس از وارد کردن تعداد و قیمت نمایش داده می‌شود.';save()};
-$('#sizeForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);data.sizes.push({id:Date.now(),group:f.get('group').trim(),size:f.get('size').trim(),usage:n(f.get('usage'))});e.target.reset();save()};
-$('#saleForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),qty=n(f.get('qty')),price=n(f.get('price'));data.sales.unshift({id:Date.now(),customer:f.get('customer').trim(),item:f.get('item').trim(),size:f.get('size'),qty,price,total:qty*price,paid:n(f.get('paid'))});e.target.reset();save()};
-function del(key,id){if(confirm('این مورد حذف شود؟')){data[key]=data[key].filter(x=>x.id!==id);save()}}
-function render(){let totalB=data.buys.reduce((a,x)=>a+x.count,0),meters=data.buys.reduce((a,x)=>a+totalMeters(x),0),income=data.sales.reduce((a,x)=>a+x.total,0),value=data.buys.reduce((a,x)=>a+x.count*x.buy,0);
-$('#income').textContent=cash(income);$('#bales').textContent=fmt(totalB)+' وار';$('#meters').textContent=fmt(meters)+' متر';$('#stockBales').textContent=fmt(totalB);$('#stockMeters').textContent=fmt(meters)+' متر';$('#stockValue').textContent=cash(value);
-let options=data.sizes.map(x=>'<option value="'+x.id+'">'+x.group+' - '+x.size+'</option>').join('');$('#homeSize').innerHTML=options||'<option value="">سایزی ثبت نشده</option>';$('#saleSize').innerHTML=options||'<option value="">—</option>';
-let chosen=data.sizes.find(x=>x.id===n($('#homeSize').value))||data.sizes[0];$('#homeResult').innerHTML=chosen?'با موجودی فعلی، برای سایز <b>'+chosen.group+' '+chosen.size+'</b> حدود <strong>'+fmt(qtyFor(meters,chosen))+' لباس</strong> قابل تولید است.':'برای محاسبه، سایز لباس و مقدار مصرف پارچه را در بخش تولید ثبت کن.';
-$('#buyRows').innerHTML=data.buys.map(x=>'<tr><td><strong>'+x.name+'</strong></td><td>'+fmt(x.count)+'</td><td>'+fmt(x.per)+' متر</td><td>'+fmt(totalMeters(x))+' متر</td><td>'+cash(x.buy)+'</td><td>'+cash(x.sell)+'</td><td>'+cash(x.count*x.buy)+'</td><td><button class="del" onclick="del(\'buys\','+x.id+')">حذف</button></td></tr>').join('')||empty(8);
-$('#stockRows').innerHTML=data.buys.map(x=>'<tr><td><strong>'+x.name+'</strong></td><td>'+fmt(x.count)+'</td><td>'+fmt(x.per)+' متر</td><td>'+fmt(totalMeters(x))+' متر</td><td>'+cash(x.buy)+'</td><td>'+cash(x.sell)+'</td></tr>').join('')||empty(6);
-$('#sizeRows').innerHTML=data.sizes.map(x=>'<tr><td>'+x.group+'</td><td><strong>'+x.size+'</strong></td><td>'+fmt(x.usage)+' متر</td><td>'+fmt(qtyFor(meters,x))+' لباس</td><td><button class="del" onclick="del(\'sizes\','+x.id+')">حذف</button></td></tr>').join('')||empty(5);
-$('#saleRows').innerHTML=data.sales.map(x=>'<tr><td>'+x.customer+'</td><td>'+x.item+'</td><td>'+x.size+'</td><td>'+fmt(x.qty)+'</td><td><strong>'+cash(x.total)+'</strong></td><td>'+cash(x.paid)+'</td><td>'+cash(x.total-x.paid)+'</td></tr>').join('')||empty(7)}
-$('#homeSize').onchange=render;$('#today').textContent=new Intl.DateTimeFormat('fa-AF',{dateStyle:'medium'}).format(new Date());render();
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],num=v=>Number(v)||0,fmt=v=>new Intl.NumberFormat('fa-AF',{maximumFractionDigits:2}).format(num(v)),money=v=>fmt(v)+' ؋';
+let db={buys:[],sizes:[],sales:[]};try{let saved=JSON.parse(localStorage.getItem('fabric_wholesale_demo_v2'));if(saved)db=saved;else{let legacy=JSON.parse(localStorage.getItem('wholesale_simple_v1'));if(legacy){db.buys=(legacy.buys||[]).map(x=>({id:x.id,name:x.name,initialMeters:num(x.count)*num(x.per),remainingMeters:num(x.count)*num(x.per),initialBales:num(x.count),remainingBales:num(x.count),costPerMeter:num(x.buy)/(num(x.per)||1),wholesale:num(x.sell),retail:num(x.sell)/(num(x.per)||1),totalCost:num(x.count)*num(x.buy)}));db.sizes=legacy.sizes||[];db.sales=[]}}}catch(e){}
+const total=(arr,key)=>arr.reduce((a,x)=>a+num(x[key]),0),meters=()=>total(db.buys,'remainingMeters'),bales=()=>total(db.buys,'remainingBales'),bought=()=>total(db.buys,'initialMeters'),sold=()=>total(db.sales,'meters'),salesTotal=()=>total(db.sales,'amount'),costTotal=()=>total(db.buys,'totalCost'),cogs=()=>total(db.sales,'cost'),profit=()=>salesTotal()-cogs();
+function persist(){localStorage.setItem('fabric_wholesale_demo_v2',JSON.stringify(db));render()}
+function page(id){all('.view').forEach(v=>v.classList.toggle('active',v.id===id));all('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+all('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+function empty(cols){return '<tr><td class="empty" colspan="'+cols+'">هنوز اطلاعاتی ثبت نشده است.</td></tr>'}
+function qty(z){return z&&num(z.usage)>0?Math.floor((meters()+1e-8)/num(z.usage)):0}
+function options(){return db.sizes.map(z=>'<option value="'+z.id+'">'+z.group+' - '+z.size+'</option>').join('')}
+function calcBuy(){let f=new FormData($('#buyForm')),unit=f.get('unit'),m=unit==='war'?num(f.get('count'))*num(f.get('per')):num(f.get('meters'));$('#buyPreview').innerHTML='مقدار پارچه: <b>'+fmt(m)+' متر</b>　 قیمت خرید هر متر: <b>'+money(m?num(f.get('cost'))/m:0)+'</b>'}
+$('#buyUnit').onchange=()=>{let w=$('#buyUnit').value==='war';$('#buyCountWrap').classList.toggle('hidden',!w);$('#buyLengthWrap').classList.toggle('hidden',!w);$('#buyMetersWrap').classList.toggle('hidden',w);calcBuy()};
+$('#buyForm').oninput=calcBuy;
+$('#buyForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),war=f.get('unit')==='war',m=war?num(f.get('count'))*num(f.get('per')):num(f.get('meters'));if(m<=0)return;db.buys.unshift({id:Date.now(),name:f.get('name').trim(),initialMeters:m,remainingMeters:m,initialBales:war?num(f.get('count')):0,remainingBales:war?num(f.get('count')):0,costPerMeter:num(f.get('cost'))/m,wholesale:num(f.get('wholesale')),retail:num(f.get('retail')),totalCost:num(f.get('cost'))});e.target.reset();$('#buyUnit').value='war';$('#buyUnit').dispatchEvent(new Event('change'));persist()};
+$('#sizeForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.sizes.push({id:Date.now(),group:f.get('group').trim(),size:f.get('size').trim(),usage:num(f.get('usage'))});e.target.reset();persist()};
+$('#saleUnit').onchange=()=>{$('#saleQtyWrap').querySelector('label').textContent=$('#saleUnit').value==='war'?'تعداد وار':'مقدار فروش (متر)';$('#saleQtyWrap').querySelector('input').value=1;previewSale()};
+function previewSale(){let f=new FormData($('#saleForm')),x=db.buys.find(x=>String(x.id)===f.get('fabric')),war=f.get('unit')==='war',q=num(f.get('qty')),m=x?(war?q*(x.initialBales?x.initialMeters/x.initialBales:0):q):0,available=x?x.remainingMeters:0,price=num(f.get('price'));$('#salePreview').innerHTML=x?'موجودی این پارچه: <b>'+fmt(available)+' متر</b>　 مقدار این فروش: <b>'+fmt(m)+' متر</b>　 مبلغ فروش: <b>'+money(q*price)+'</b>':'ابتدا یک پارچه خریداری‌شده انتخاب کن.'}
+$('#saleForm').oninput=previewSale;$('#saleFabric').onchange=previewSale;
+$('#saleForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),x=db.buys.find(x=>String(x.id)===f.get('fabric'));if(!x)return;let war=f.get('unit')==='war',q=num(f.get('qty')),m=war?q*(x.initialBales?x.initialMeters/x.initialBales:0):q,available=x.remainingMeters;if(m<=0||m>available+1e-8){alert('موجودی این پارچه کافی نیست.');return}let cost=m*x.costPerMeter,amount=q*num(f.get('price'));x.remainingMeters=Math.max(0,x.remainingMeters-m);if(war&&x.initialBales){let b=q*(x.initialBales/(x.initialMeters||1))*x.initialMeters/x.initialBales;x.remainingBales=Math.max(0,x.remainingBales-q)}db.sales.unshift({id:Date.now(),customer:f.get('customer').trim(),fabric:x.name,unit:war?'وار':'متر',quantity:q,meters:m,size:f.get('size'),amount,cost,profit:amount-cost});e.target.reset();$('#saleFabric').value=db.buys[0]?String(db.buys[0].id):'';$('#saleUnit').value='war';$('#saleUnit').dispatchEvent(new Event('change'));persist()};
+function del(key,id){if(confirm('این مورد حذف شود؟')){db[key]=db[key].filter(x=>x.id!==id);persist()}}
+function render(){let purchase=costTotal(),revenue=salesTotal(),p=profit(),stockValue=db.buys.reduce((a,x)=>a+x.remainingMeters*x.costPerMeter,0);
+$('#homePurchase').textContent=money(purchase);$('#homeSales').textContent=money(revenue);$('#homeProfit').textContent=money(p);$('#homeBales').textContent=fmt(bales())+' وار';$('#homeMeters').textContent=fmt(meters())+' متر موجود';
+let cap=db.sizes.map(z=>'<div class="capacity"><div class="name">'+z.group+' · '+z.size+'</div><div class="usage">مصرف هر لباس: '+fmt(z.usage)+' متر</div><strong>'+fmt(qty(z))+'</strong><small>لباس قابل تولید</small></div>').join('');$('#homeCapacity').innerHTML=cap||'<div class="result">هنوز سایزی تعریف نشده است. در بخش «تولید لباس» نام لباس، سایز و مصرف متر را ثبت کن.</div>';
+$('#productionCapacity').innerHTML=cap||'<div class="result">هنوز سایزی ثبت نشده است.</div>';
+$('#buyRows').innerHTML=db.buys.map(x=>'<tr><td><strong>'+x.name+'</strong></td><td>'+fmt(x.initialMeters)+' متر</td><td>'+fmt(x.remainingMeters)+' متر</td><td>'+money(x.costPerMeter)+'</td><td>'+money(x.wholesale)+'</td><td>'+money(x.retail)+'</td><td><button class="del" onclick="del(\\'buys\\','+x.id+')">حذف</button></td></tr>').join('')||empty(7);
+$('#sizeRows').innerHTML=db.sizes.map(z=>'<tr><td>'+z.group+'</td><td><strong>'+z.size+'</strong></td><td>'+fmt(z.usage)+' متر</td><td>'+fmt(qty(z))+' لباس</td><td><button class="del" onclick="del(\\'sizes\\','+z.id+')">حذف</button></td></tr>').join('')||empty(5);
+$('#saleRows').innerHTML=db.sales.map(x=>'<tr><td>'+x.customer+'</td><td>'+x.fabric+'</td><td>'+x.unit+'</td><td>'+fmt(x.quantity)+' '+(x.unit==='وار'?'وار':'متر')+'</td><td>'+ (x.size||'—')+'</td><td><strong>'+money(x.amount)+'</strong></td><td class="'+(x.profit>=0?'positive':'negative')+'">'+money(x.profit)+'</td><td><button class="del" onclick="del(\\'sales\\','+x.id+')">حذف</button></td></tr>').join('')||empty(8);
+$('#saleFabric').innerHTML=db.buys.filter(x=>x.remainingMeters>0).map(x=>'<option value="'+x.id+'">'+x.name+' · '+fmt(x.remainingMeters)+' متر</option>').join('')||'<option value="">پارچه موجود نیست</option>';
+$('#saleSize').innerHTML='<option value="">بدون سفارش لباس</option>'+options();
+$('#statPurchase').textContent=money(purchase);$('#statSales').textContent=money(revenue);$('#statProfit').textContent=money(p);$('#statStockValue').textContent=money(stockValue);$('#statBoughtMeters').textContent=fmt(bought())+' متر';$('#statSoldMeters').textContent=fmt(sold())+' متر';$('#statRemainMeters').textContent=fmt(meters())+' متر';$('#statWarSales').textContent=money(db.sales.filter(x=>x.unit==='وار').reduce((a,x)=>a+x.amount,0));$('#statMeterSales').textContent=money(db.sales.filter(x=>x.unit==='متر').reduce((a,x)=>a+x.amount,0));$('#statSaleCount').textContent=fmt(db.sales.length);
+previewSale()}
+$('#today').textContent=new Intl.DateTimeFormat('fa-AF',{dateStyle:'medium'}).format(new Date());render();calcBuy();
 </script></body></html>
