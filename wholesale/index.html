@@ -43,18 +43,86 @@ table{border-collapse:separate;border-spacing:0}th:first-child{border-radius:0 8
 @media(min-width:1100px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.cols{grid-template-columns:1.15fr .85fr}.form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.shell{padding:15px}.welcome{padding:17px 18px}.welcome h2{font-size:18px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:21px}}
 @media(max-width:520px){.shell{padding:12px}.header{margin-bottom:13px}.brand h1{font-size:16px}.welcome{border-radius:13px;padding:15px}.welcome p{font-size:10px}.welcome .period{font-size:9px}.nav{display:none}.panel{padding:13px}.metric{padding:13px}.metric strong{font-size:19px}.form-grid{grid-template-columns:1fr 1fr;gap:10px}.field input,.field select{height:41px}.quick{grid-template-columns:repeat(3,1fr)}.quick button{padding:12px 5px}.quick b{font-size:10px}.quick span{font-size:9px}.bottom{bottom:10px;left:10px;right:10px}.bottom button{font-size:10px}.size-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.welcome{background:#fff;color:#1b211d;border:1px solid var(--line);box-shadow:none;padding:18px 22px;border-radius:14px}.welcome:after{display:none}.welcome h2{font-size:19px}.welcome p{color:#69736b}.welcome .period{background:#f0f4f0;color:#526456;border:0}.metric,.panel{box-shadow:none;border-radius:13px}.metrics{gap:10px}.nav{flex-wrap:wrap;gap:6px}.nav button{border-radius:9px;padding:9px 13px}@media(max-width:800px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}}</style></head>
+.welcome{background:#fff;color:#1b211d;border:1px solid var(--line);box-shadow:none;padding:18px 22px;border-radius:14px}.welcome:after{display:none}.welcome h2{font-size:19px}.welcome p{color:#69736b}.welcome .period{background:#f0f4f0;color:#526456;border:0}.metric,.panel{box-shadow:none;border-radius:13px}.metrics{gap:10px}.nav{flex-wrap:wrap;gap:6px}.nav button{border-radius:9px;padding:9px 13px}@media(max-width:800px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}}
+/* Final visual refinement: calm, confident textile-business palette */
+:root{
+ --bg:#f3f6f5;--paper:#fff;--ink:#17231f;--muted:#6d7b75;--line:#e1e9e5;
+ --green:#176b5b;--green2:#e8f3ef;--gold:#c28a43;--red:#b94e4e;
+ --shadow:0 5px 18px rgba(25,55,45,.055)
+}
+body{background:var(--bg);color:var(--ink)}
+.shell{max-width:1280px}
+.brand h1{font-size:21px;color:#183d35}
+.brand p{color:#7a8982}
+.date{background:#e8f1ee;border:1px solid #d5e5df;color:#28594c}
+.welcome{background:linear-gradient(112deg,#174f46 0%,#216b5b 58%,#2e7d69 100%);color:#fff;border:0;border-radius:17px;padding:22px 26px;box-shadow:0 8px 22px rgba(23,79,70,.13)}
+.welcome h2{color:#fff;font-size:21px}
+.welcome p{color:#d8ebe4}
+.welcome .period{background:#ffffff1c;border:1px solid #ffffff2a;color:#f5fffa}
+.nav{border-bottom-color:#dce6e1;padding-bottom:13px}
+.nav button{color:#52675f;background:#fff;border:1px solid #e3ebe7}
+.nav button.active{background:#176b5b;border-color:#176b5b;color:white;box-shadow:0 3px 8px #176b5b25}
+.metrics{gap:12px}
+.metric{position:relative;overflow:hidden;border:1px solid #e2eae6;background:#fff;border-radius:14px;padding:17px 18px}
+.metric:before{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:#2a806c}
+.metric:nth-child(2):before{background:#4e83b8}
+.metric:nth-child(3):before{background:#c18a43}
+.metric:nth-child(4):before{background:#8b78b5}
+.metric .label{color:#64766d;font-weight:600}
+.metric strong{color:#17231f;font-size:25px}
+.metric:nth-child(2) strong{color:#315f86}
+.metric:nth-child(3) strong{color:#17745e}
+.metric:nth-child(4) strong{color:#7962a5}
+.panel{border:1px solid #e2eae6;background:#fff;border-radius:14px;box-shadow:0 3px 13px rgba(25,55,45,.035)}
+.panel h3{color:#203b32}
+.sub{color:#839088}
+.quick button{background:#f7faf8;border:1px solid #e4ece7;transition:.18s}
+.quick button:hover{background:#edf5f1;border-color:#bcd5c9}
+.quick b{color:#245c4b}
+.quick span{color:#78877f}
+.notice{background:#edf5f1;border:1px solid #dcebe3;color:#3e6755}
+.table-wrap{border:1px solid #e8eeea}
+th{background:#f1f6f3;color:#60766a}
+td{color:#26372f}
+.pill{background:#e5f3ed;color:#176b5b}
+.pill.warn{background:#fff2df;color:#986521}
+.pill.red{background:#fbe9e8;color:#a8443d}
+.btn{background:#176b5b;box-shadow:0 2px 6px #176b5b20}
+.btn:hover{background:#105747}
+.btn.light{background:#e7f2ed;color:#176b5b}
+.btn.outline{border-color:#dce7e1;color:#4d6358}
+.field input:focus,.field select:focus{border-color:#5a9b83;box-shadow:0 0 0 3px #176b5b12}
+.calc-result{background:linear-gradient(115deg,#e8f3ed,#f2f6f1);border:1px solid #d8e8dd;color:#204d3d}
+.bottom{background:#fffffff5;border:1px solid #dce8e2;box-shadow:0 7px 25px rgba(24,65,50,.14)}
+.bottom button.active{background:#e6f2ec;color:#176b5b}
+.foot{color:#84928a}
+@media(max-width:800px){
+ .shell{padding:14px}
+ .welcome{padding:18px;border-radius:14px}
+ .welcome h2{font-size:18px}
+ .metric strong{font-size:21px}
+}
+@media(max-width:520px){
+ .brand h1{font-size:16px}
+ .welcome{padding:15px}
+ .welcome .period{font-size:9px}
+ .metric{padding:13px 14px}
+ .metric strong{font-size:19px}
+ .panel{padding:13px}
+ .bottom{bottom:10px;left:10px;right:10px}
+}
+</style></head>
 <body><div class="shell">
 <header class="header"><div class="brand"><div><h1>مدیریت پارچه و تولید</h1><p>خرید، برش، خیاطی و حسابداری</p></div></div><div class="date" id="today"></div></header>
 <section class="welcome"><div><h2>مدیریت هوشمند کسب‌وکار شما</h2><p>از خرید هر وارانه تا تولید لباس و فروش نهایی،<br>همه چیز در یک پنل منظم.</p></div><div class="period">نسخه نمایشی · افغانی</div></section>
 <nav class="nav" id="nav"><button class="active" data-view="dashboard">صفحه اصلی</button><button data-view="purchases">خرید پارچه</button><button data-view="inventory">انبار پارچه</button><button data-view="sales">فروش و سفارش</button><button data-view="production">خیاطی و تولید</button><button data-view="sizes">سایز و الگو</button><button data-view="accounts">طلب و بدهی</button><button data-view="reports">آمار و گزارش</button></nav>
 <main>
 <section class="view active" id="dashboard"><div class="metrics">
-<div class="metric"><div class="label">درآمد فروش</div><strong id="mSales">۸۴٬۵۰۰ ؋</strong><small>مجموع فروش‌ها</small></div>
-<div class="metric"><div class="label">هزینه خرید و تولید</div><strong id="mCosts">۴۸٬۲۰۰ ؋</strong><small>خرید و مصارف ثبت‌شده</small></div>
-<div class="metric"><div class="label">سود / زیان</div><strong class="accent" id="mProfit">۳۶٬۳۰۰ ؋</strong><small>فروش منهای هزینه</small></div>
-<div class="metric"><div class="label">طلب از مشتریان</div><strong id="mReceivable">۱۲٬۵۰۰ ؋</strong><small>باقی‌مانده حساب مشتریان</small></div></div>
-<div class="cols"><div class="panel"><div class="panel-head"><h3>فعالیت‌های اخیر</h3><span class="sub">آخرین رویدادها</span></div><div class="table-wrap"><table><thead><tr><th>شرح</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th></tr></thead><tbody id="recent"><tr><td>خرید وارانه پارچه نخی</td><td>امروز</td><td>۲۴٬۰۰۰ ؋</td><td><span class="pill">ثبت‌شده</span></td></tr><tr><td>فروش لباس اطفال</td><td>دیروز</td><td>۱۸٬۵۰۰ ؋</td><td><span class="pill">تکمیل</span></td></tr><tr><td>خرید پارچه افغانی</td><td>۲ روز قبل</td><td>۱۲٬۰۰۰ ؋</td><td><span class="pill warn">باقی‌دار</span></td></tr></tbody></table></div></div>
+<div class="metric"><div class="label">درآمد فروش</div><strong id="mSales">۰ ؋</strong><small>مجموع فروش‌ها</small></div>
+<div class="metric"><div class="label">هزینه خرید و تولید</div><strong id="mCosts">۰ ؋</strong><small>خرید و مصارف ثبت‌شده</small></div>
+<div class="metric"><div class="label">سود / زیان</div><strong class="accent" id="mProfit">۰ ؋</strong><small>فروش منهای هزینه</small></div>
+<div class="metric"><div class="label">وارانه موجود در انبار</div><strong id="mReceivable">۰</strong><small>تعداد وارانه ثبت‌شده</small></div></div>
+<div class="cols"><div class="panel"><div class="panel-head"><h3>فعالیت‌های اخیر</h3><span class="sub">آخرین رویدادها</span></div><div class="table-wrap"><table><thead><tr><th>شرح</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th></tr></thead><tbody id="recent"><tr><td colspan="4" class="empty">هنوز خرید یا فروشی ثبت نشده است.</td></tr></tbody></table></div></div>
 <div class="panel"><div class="panel-head"><h3>دسترسی سریع</h3><span class="sub">ثبت عملیات</span></div><div class="quick"><button onclick="go('purchases')"><b>ثبت خرید</b><span>وارانه جدید</span></button><button onclick="go('sales')"><b>ثبت فروش</b><span>فروش به مشتری</span></button><button onclick="go('production')"><b>محاسبه تولید</b><span>ظرفیت سایزها</span></button></div><div class="notice">راهنما: ابتدا سایزها و الگوهای برش را تعریف کن؛ سپس با وارد کردن عرض و طول وارانه، ظرفیت تولید هر سایز را محاسبه کن.</div></div></div>
 </section>
 <section class="view" id="purchases"><div class="panel"><div class="panel-head"><h3>ثبت خرید پارچه / وارانه</h3><span class="sub">اطلاعات خرید و فروشنده</span></div><form id="purchaseForm"><div class="form-grid">
@@ -93,7 +161,7 @@ $('#sizeCards').innerHTML=sz.map(x=>'<div class="size-card"><b>'+x.name+'</b><sm
 $('#prodSize').innerHTML=sz.map(x=>'<option value="'+x.id+'">'+x.group+' - '+x.name+'</option>').join('');
 let baleOpts=pr.map(x=>'<option value="'+x.id+'">'+x.fabric+' · '+x.bales+' وارانه · '+x.length+' متر</option>').join('');$('#calcBale').innerHTML=baleOpts||'<option value="">ابتدا خرید ثبت کن</option>';
 let totalSales=sa.reduce((a,x)=>a+x.total,0),purchaseCost=pr.reduce((a,x)=>a+x.total,0),transport=pr.reduce((a,x)=>a+x.transport,0),tailor=po.reduce((a,x)=>a+x.qty*x.cost,0),receivable=sa.reduce((a,x)=>a+x.total-x.paid,0),payable=pr.reduce((a,x)=>a+x.total-x.paid,0),profit=totalSales-purchaseCost-tailor;
-$('#mSales').textContent=money(totalSales);$('#mCosts').textContent=money(purchaseCost+tailor);$('#mProfit').textContent=money(profit);$('#mReceivable').textContent=money(receivable);
+$('#mSales').textContent=money(totalSales);$('#mCosts').textContent=money(purchaseCost+tailor);$('#mProfit').textContent=money(profit);$('#mReceivable').textContent=fmt(bales);
 $('#rSales').textContent=money(totalSales);$('#rBuy').textContent=money(purchaseCost);$('#rTailor').textContent=money(tailor);$('#rProfit').textContent=money(profit);$('#repSales').textContent=money(totalSales);$('#repPurchase').textContent=money(purchaseCost);$('#repTransport').textContent=money(transport);$('#repTailor').textContent=money(tailor);$('#repNet').textContent=money(totalSales-purchaseCost-tailor);
 $('#accReceivable').textContent=money(receivable);$('#accPayable').textContent=money(payable);
 let customers={};sa.forEach(x=>{let c=customers[x.customer]||(customers[x.customer]={count:0,total:0,paid:0});c.count++;c.total+=x.total;c.paid+=x.paid});$('#customerRows').innerHTML=Object.entries(customers).map(([n,x])=>'<tr><td>'+n+'</td><td>'+fmt(x.count)+'</td><td>'+money(x.total)+'</td><td>'+money(x.paid)+'</td><td>'+money(x.total-x.paid)+'</td></tr>').join('')||rowEmpty(5);
